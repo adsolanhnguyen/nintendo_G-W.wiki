@@ -50,3 +50,12 @@ raspberry pi B3+ はbcm2837チップ利用するが、GPIOの配置はほとん�
 
 https://github.com/ghidraninja/game-and-watch-backup
 
+raspberry pi GPIOからGAME＆WATCHに繋がる図は以下である。
+
+![connect_rap2gw](https://user-images.githubusercontent.com/47096476/132734528-09432f76-5515-4836-a114-208f745cc294.png)
+
+GPIO  : G&W
+
+GND.  → SWDIO
+PIN24 → SWDIO
+PIN25 → SWCLK
