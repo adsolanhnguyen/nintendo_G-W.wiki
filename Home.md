@@ -26,4 +26,27 @@ https://github.com/kbeckmann/game-and-watch-retro-go
 
 https://sourceforge.net/projects/openocd/
 
+任意パスに　OpenOCDを展開し、フォルダーの中に移動
+
+        tar jxvf openocd-0.11.0.tar.gz
+        cd openocd-0.11.0/
+
+必要なpackageをインストール
+
+        sudo apt-get install binutils-arm-none-eabi python3 libhidapi-hidraw0 libftdi1 libftdi1-2
+        sudo apt-get install git autoconf libtool make pkg-config libusb-1.0-0 libusb-1.0-0-dev
+
+configを設定、インストール
+
+        ./configure --enable-sysfsgpio --enable-bcm2835gpio
+        make
+        sudo make install
+
+raspberry pi B3+ はbcm2837チップ利用するが、GPIOの配置はほとんど同じなので、`--enable-bcm2835gpio`を設定するのは問題ない。
+
+② GAME&WATCHの既存firmwareとROMをバックアップし、ROMのロック解除する
+
+以下のレポジトリをクローン
+
+https://github.com/ghidraninja/game-and-watch-backup
 
