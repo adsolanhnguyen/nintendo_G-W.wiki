@@ -54,8 +54,26 @@ raspberry pi GPIOからGAME＆WATCHに繋がる図は以下である。
 
 ![connect_rap2gw](https://user-images.githubusercontent.com/47096476/132734528-09432f76-5515-4836-a114-208f745cc294.png)
 
-GPIO  : G&W
+        GPIO  : G&W
 
-GND.  → SWDIO
-PIN24 → SWDIO
-PIN25 → SWCLK
+        GND  → SWDIO
+
+        PIN24 → SWDIO
+
+        PIN25 → SWCLK
+
+
+クローンしたgame-and-watch-backupの直下に移動、以下のコマンドを順番に実施する（指示を従って実施）
+
+        ./1_sanity_check.sh 
+        ./2_backup_flash.sh rpi
+        ./3_backup_internal_flash.sh rpi
+        ./4_unlock_device.sh rpi
+        ./5_restore.sh rpi
+
+■retro-goエミュレータをG&Wに書き込み
+
+元々G&WのSPI FLASHメモリは1MBしかなく、NintendoのデフォルトのROMは大分１MBを占める。
+
+他のNESゲームをインストールするなら、別のエミュレータをインストールする必要がある。
+
