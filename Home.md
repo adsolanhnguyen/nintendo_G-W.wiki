@@ -77,3 +77,41 @@ raspberry pi GPIOからGAME＆WATCHに繋がる図は以下である。
 
 他のNESゲームをインストールするなら、別のエミュレータをインストールする必要がある。
 
+ここでretro-goというエミュレータを利用する。
+
+このエミュレータは毎回ゲーム追加する時に、再ビルドする必要がある。エミュレータをビルドする時に、Raspberry pi(ARM CPU)向けのarm-none-eabi-gccコンパイルをインストールする必要がある。
+
+自分は以下のレポジトリを参考した。
+
+https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/
+
+以下のように、事前にARM向けのprebuilt版があるので、そのまま利用する。
+
+[xpack-arm-none-eabi-gcc-10.2.1-1.1-linux-arm.tar.gz](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v10.2.1-1.1/xpack-arm-none-eabi-gcc-10.2.1-1.1-linux-arm.tar.gz)
+
+raspberry pi上、prebuilt版をダウンロードして、ファイルを展開する。展開したフォルダーに移動
+
+環境を設定
+
+        nano ~/.bashrc
+        export PATH="/home/pi/work/arm-none-eabi-gcc/xpack-arm-none-eabi-gcc-10.2.1-1.1/bin:$PATH"
+        source ~/.bashrc
+
+retro-goリポジトリに移動、以下のコマンドを実行する。
+
+ゲームのromを　'~/game-and-watch-retro-go/roms/'に格納しておく
+
+        cd game-and-watch-retro-go/
+        export ADAPTER=rpi
+        python3 -m pip install -r requirements.txt
+        make flash
+        
+又は再ビルドの場合は一回cleanする必要がある。
+
+        make clean
+        make flash
+
+そうすると、ビルドされたROMを自動に圧縮してG&Wにアップロードする。
+
+１MBのSPI_FLASHのメモリの場合は大体１３個のNESゲームROMが格納可能である。
+
