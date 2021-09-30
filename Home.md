@@ -102,7 +102,7 @@ retro-goリポジトリに移動、以下のコマンドを実行する。
 ゲームのromを　'~/game-and-watch-retro-go/roms/'に格納しておく
 
         cd game-and-watch-retro-go/
-        export ADAPTER=rpi
+        export ADAPTER=rpi (必ず毎回実行してください)
         python3 -m pip install -r requirements.txt
         make flash
         
